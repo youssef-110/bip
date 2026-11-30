@@ -153,11 +153,67 @@
     }, { passive: true });
   }
 
-  // The demo video autoplays muted; under reduced motion it waits for the viewer to press play.
-  const demo = document.querySelector(".stage-video");
-  if (demo && reducedMotion) {
-    demo.removeAttribute("autoplay");
-    demo.pause();
+  // The demo video: a muted loop previews it while on screen; "Play with sound" restarts it with sound and controls.
+  const stage = document.querySelector(".stage-window");
+  const demo = stage && stage.querySelector(".stage-video");
+  const playButton = stage && stage.querySelector(".stage-play");
+  const pauseButton = stage && stage.querySelector(".stage-pause");
+  if (demo && playButton && pauseButton) {
+    // Reduced motion and data saver get the poster and the play button, no moving preview.
+    const preview = !reducedMotion && !(navigator.connection && navigator.connection.saveData);
+    let inView = false;
+    // The viewer paused the preview; that choice wins over the viewport observer.
+    let held = false;
+    // play() rejects when a pause() interrupts it; that is expected here, not an error.
+    const play = () => demo.play().catch(() => {});
+    const toPreview = () => {
+      stage.dataset.mode = "preview";
+      demo.muted = true;
+      demo.loop = true;
+      demo.controls = false;
+      if (preview && inView && !held) play();
+    };
+    pauseButton.hidden = !preview;
+    pauseButton.addEventListener("click", () => {
+      held = !held;
+      if (held) demo.pause();
+      else if (inView) play();
+      pauseButton.setAttribute("aria-label", held ? "Play preview" : "Pause preview");
+      pauseButton.querySelector("use").setAttribute("href", held ? "#i-play" : "#i-pause");
+    });
+    // Must run inside the click handler: the user activation is what lets the video play with sound.
+    const watch = () => {
+      stage.dataset.mode = "sound";
+      demo.muted = false;
+      demo.loop = false;
+      demo.controls = true;
+      demo.currentTime = 0;
+      play();
+    };
+    toPreview();
+    playButton.hidden = false;
+    playButton.addEventListener("click", () => { watch(); demo.focus({ preventScroll: true }); });
+    demo.addEventListener("click", () => { if (stage.dataset.mode === "preview") watch(); });
+    demo.addEventListener("ended", toPreview);
+    document.querySelectorAll("[data-watch]").forEach((link) => link.addEventListener("click", (event) => {
+      event.preventDefault();
+      watch();
+      stage.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "center" });
+    }));
+    // Wait for load so the 22 MB video never competes with the poster, the LCP image.
+    window.addEventListener("load", () => {
+      const near = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        if (demo.preload === "none") demo.preload = preview ? "auto" : "metadata";
+        near.disconnect();
+      }, { rootMargin: "50% 0px" });
+      near.observe(demo);
+      new IntersectionObserver(([entry]) => {
+        inView = entry.intersectionRatio >= 0.25;
+        if (!inView) demo.pause();
+        else if (preview && !held && stage.dataset.mode === "preview") play();
+      }, { threshold: 0.25 }).observe(demo);
+    });
   }
 
   // Spicy / Clean switch swaps BIP's replies in place.

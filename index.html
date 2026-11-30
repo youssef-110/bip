@@ -25,6 +25,8 @@
   <symbol id="i-linux" viewBox="0 0 16 16"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25" fill="none" stroke="currentColor" stroke-width="1.4"/><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M4.75 6.25 6.5 8l-1.75 1.75M8.5 10h2.75"/></symbol>
   <symbol id="i-check" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M3.5 8.5l3 3 6-7"/></symbol>
   <symbol id="i-ext" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M6 4.5h5.5V10M11.2 4.8 4.5 11.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M5.25 3.4v9.2L12.6 8z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 16 16"><rect x="4" y="3" width="3" height="10" rx="1" fill="currentColor"/><rect x="9" y="3" width="3" height="10" rx="1" fill="currentColor"/></symbol>
 </svg>
 
 <header class="site-header">
@@ -49,15 +51,20 @@
       <p class="hero-description"><span class="strong">Acts in 259 ms with Wi-Fi off.</span> Say “Hey BIP” and it drives your apps through Accessibility. Your voice and your screen never leave the Mac.</p>
       <div class="hero-cta">
         <a class="pill light" data-dl href="https://github.com/Bip-Hack/bip/releases/download/v1.0.0/BIP-1.0.0-macOS.zip"><svg class="pill-icon apple" aria-hidden="true"><use href="#i-apple"/></svg><span data-dl-label>Download for Mac</span></a>
-        <a class="pill glass" href="https://github.com/Bip-Hack/bip" target="_blank" rel="noopener"><svg class="pill-icon" aria-hidden="true"><use href="#i-github"/></svg>View on GitHub</a>
+        <a class="pill glass" href="#demo" data-watch><svg class="pill-icon" aria-hidden="true"><use href="#i-play"/></svg>Watch the demo</a>
       </div>
       <p class="hero-alt">Also on <a data-alt href="https://github.com/Bip-Hack/bip/releases/download/v1.0.0/BIP-1.0.0-Windows.zip">Windows</a> and <a data-alt href="https://github.com/Bip-Hack/bip/releases/download/v1.0.0/BIP-1.0.0-Linux.tar.gz">Linux</a> · <a href="#download">All downloads</a></p>
     </section>
 
-    <figure class="stage-window">
-      <video class="stage-video" src="assets/bip-demo.mp4" poster="assets/bip-demo-poster.webp" width="1920" height="1080" autoplay muted playsinline controls preload="metadata" aria-label="Two-minute BIP demo: Bip plays a song on Spotify, lives in the MacBook notch, opens apps and settings by voice, blocks a prompt injection hidden in an email, then beats GPT-6 Astra, Claude Opus 5.5 and its teacher Gemini 4 Neon on held-out tests at 0.26 s per command, offline.">
-        <a href="assets/bip-demo.mp4">Watch the BIP demo (MP4, 2 minutes)</a>
-      </video>
+    <figure class="stage-window" id="demo">
+      <div class="stage-frame">
+        <video class="stage-video" src="assets/bip-demo.mp4" poster="assets/bip-demo-poster.webp" width="1920" height="1080" muted playsinline controls preload="none" aria-label="Two-minute BIP demo: BIP plays a song on Spotify, lives in the MacBook notch, opens apps and settings by voice, blocks a prompt injection hidden in an email, then beats GPT-6 Astra, Claude Opus 5.5 and its teacher Gemini 4 Neon on held-out tests at 0.26 s per command, offline.">
+          <a href="assets/bip-demo.mp4">Watch the BIP demo (MP4, 2 minutes)</a>
+        </video>
+        <button class="pill stage-play" type="button" aria-label="Play with sound, the two-minute BIP demo" hidden><svg class="pill-icon" aria-hidden="true"><use href="#i-play"/></svg>Play with sound</button>
+        <button class="stage-pause" type="button" aria-label="Pause preview" hidden><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+      </div>
+      <figcaption class="stage-caption">Two-minute demo</figcaption>
     </figure>
   </div>
 
