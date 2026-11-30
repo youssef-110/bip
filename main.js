@@ -35,6 +35,8 @@
     const dots = dotsCanvas.getContext("2d");
     const bloom = bloomCanvas.getContext("2d");
     if (!dots || !bloom) return;
+    // Phones get fewer frames: the drift is slow enough that 20 fps reads the same and frees the main thread for scrolling.
+    if (matchMedia("(max-width: 640px)").matches) fps = Math.min(fps, 20);
     let width = 0, height = 0;
 
     function size() {
@@ -231,7 +233,7 @@
         setTimeout(() => {
           lines.forEach((line) => { line.textContent = line.dataset[tone]; });
           voiceCard.classList.remove("swapping");
-        }, reducedMotion ? 0 : 160);
+        }, reducedMotion ? 0 : 120);
       });
     });
   }
@@ -273,7 +275,7 @@
     });
   }
 
-  // Entrances fire once, when a group is a fifth visible.
+  // Entrances fire once, when a group is a fifth visible. Copy and media are watched apart so stacked rows on phones enter as they scroll in.
   const enter = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
@@ -281,5 +283,5 @@
       enter.unobserve(entry.target);
     });
   }, { threshold: 0.2 });
-  document.querySelectorAll(".stack, .plans").forEach((element) => enter.observe(element));
+  document.querySelectorAll(".row-copy, .row-media, .stack, .plans, .dl-row, .faq-item, .site-footer").forEach((element) => enter.observe(element));
 })();

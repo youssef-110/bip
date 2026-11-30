@@ -23,10 +23,22 @@
   --danger: #ff3b4a;
   --col: 1040px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* springs from design/BIP_DESIGN.md: morph about 4% overshoot, micro critically damped; exits use --t-exit */
+  --spring: cubic-bezier(0.3, 1.25, 0.55, 1);
+  --spring-micro: var(--ease);
+  --t-morph: 0.42s;
+  --t-micro: 0.25s;
+  --t-exit: 0.12s;
   --f-display: "General Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
   --f-text: "Switzer", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
   --f-mono: "Fragment Mono", ui-monospace, "SF Mono", Menlo, monospace;
   color-scheme: dark;
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --spring: linear(0, 0.051, 0.173, 0.325, 0.481, 0.626, 0.749, 0.847, 0.921, 0.974, 1.008, 1.028, 1.038, 1.04, 1.037, 1.032, 1.026, 1.02, 1.014, 1.01, 1.006, 1.003, 1.001, 1);
+    --spring-micro: linear(0, 0.098, 0.29, 0.486, 0.651, 0.775, 0.862, 0.92, 0.957, 0.978, 0.991, 0.997, 1);
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -56,6 +68,7 @@ a:focus-visible, button:focus-visible {
 }
 main { overflow: clip; }
 .strong { color: var(--bone); }
+.nowrap { white-space: nowrap; }
 
 /* Pills */
 .pill {
@@ -70,9 +83,10 @@ main { overflow: clip; }
   font-weight: 500;
   letter-spacing: -0.01em;
   white-space: nowrap;
-  transition: background 0.16s, color 0.16s, scale 0.1s var(--ease);
+  transition: background 0.16s, color 0.16s, filter 0.16s, scale var(--t-micro) var(--spring-micro);
 }
-.pill:active { scale: 0.98; }
+/* press lands fast, release springs back */
+.pill:active { scale: 0.97; transition-duration: 70ms; }
 .pill-icon { width: 15px; height: 15px; flex: none; }
 .pill-icon.apple { width: 15px; height: 15px; margin-top: -2px; }
 .pill.light { background: #fff; color: #0c0b0a; }
@@ -98,7 +112,7 @@ main { overflow: clip; }
   margin-inline: auto;
   padding-inline: 24px;
 }
-.brand { display: inline-flex; align-items: center; gap: 8px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; }
 .brand img { width: 28px; height: 28px; }
 .wordmark { font-family: var(--f-display); font-weight: 600; font-size: 17px; letter-spacing: 0.02em; color: #fff; }
 
@@ -151,9 +165,10 @@ main { overflow: clip; }
   background: var(--eye);
   box-shadow: 0 0 8px 1px rgba(255, 231, 200, 0.55), 0 0 22px 3px rgba(255, 231, 200, 0.18);
   translate: var(--ex, 0) var(--ey, 0);
-  transition: scale 0.09s ease-in, translate 0.25s var(--ease);
+  transition: scale var(--t-micro) var(--spring-micro), translate var(--t-micro) var(--spring-micro);
 }
-.notch.blink .eye { scale: 1 0.12; }
+/* lids drop fast and lift slower, like a real blink */
+.notch.blink .eye { scale: 1 0.12; transition: scale 70ms ease-in, translate var(--t-micro) var(--spring-micro); }
 
 .hero { position: relative; z-index: 2; padding: 168px 0 0; text-align: center; }
 .hero-headline {
@@ -296,20 +311,35 @@ main { overflow: clip; }
 .voice-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .voice-heading { font-family: var(--f-display); font-size: 15px; font-weight: 600; }
 .voice-sub { margin-top: 3px; color: var(--tx-3); font-size: 12.5px; }
-.segments { display: inline-flex; flex: none; padding: 2px; border-radius: 999px; background: #232326; }
+.segments { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; flex: none; padding: 2px; border-radius: 999px; background: #232326; }
+/* one thumb slides between Spicy and Clean instead of two backgrounds swapping */
+.segments::before {
+  content: "";
+  position: absolute;
+  inset: 2px auto 2px 2px;
+  width: calc(50% - 2px);
+  border-radius: 999px;
+  background: #3a3a3e;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.24);
+  transition: translate var(--t-morph) var(--spring);
+}
+.voice-card[data-tone="clean"] .segments::before { translate: 100% 0; }
 .segments button {
+  position: relative;
   min-width: 62px;
   padding: 4px 12px;
   border-radius: 999px;
   color: var(--tx-2);
   font-size: 12.5px;
   font-weight: 500;
-  transition: background 0.16s, color 0.16s;
+  transition: color 0.16s;
 }
-.segments button[aria-pressed="true"] { background: #3a3a3e; color: #fff; box-shadow: inset 0 1px rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.24); }
+.segments button[aria-pressed="true"], .segments button:active { color: #fff; }
+@media (hover: hover) and (pointer: fine) { .segments button:hover { color: #fff; } }
+@media (pointer: coarse) { .segments button { min-height: 32px; } }
 .voice-log { display: grid; gap: 8px; margin-top: 18px; }
 .voice-log li { max-width: 86%; padding: 8px 12px; border-radius: 14px; }
-.voice-log .you { justify-self: end; background: #232326; color: #fff; border-bottom-right-radius: 4px; }
+.voice-log .you { justify-self: end; background: #232326; color: #fff; border-bottom-right-radius: 4px; transform-origin: 100% 100%; }
 .voice-log .bip {
   justify-self: start;
   display: grid;
@@ -318,9 +348,10 @@ main { overflow: clip; }
   border-bottom-left-radius: 4px;
   box-shadow: inset 0 0 0 1px rgba(255, 231, 200, 0.12);
   color: var(--bone);
+  transform-origin: 0 100%;
 }
-.voice-log .bip > span:first-child { transition: opacity 0.16s; }
-.voice-card.swapping .bip > span:first-child { opacity: 0; }
+.voice-log .bip > span:first-child { transition: opacity var(--t-micro) var(--spring-micro); }
+.voice-card.swapping .bip > span:first-child { opacity: 0; transition: opacity var(--t-exit) ease-in; }
 .voice-log .meta { font-family: var(--f-mono); font-size: 10.5px; color: var(--tx-3); }
 
 /* Benchmark bars */
@@ -349,7 +380,7 @@ main { overflow: clip; }
 .perf-app img { width: 18px; height: 18px; }
 .app-dot { width: 18px; height: 18px; flex: none; border-radius: 5px; background: rgba(255, 255, 255, 0.08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
 .perf-track { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.055); overflow: hidden; }
-.perf-fill { display: block; width: var(--w); min-width: 4px; height: 100%; border-radius: 999px; background: rgba(255, 255, 255, 0.2); }
+.perf-fill { display: block; width: var(--w); min-width: 4px; height: 100%; border-radius: 999px; background: rgba(255, 255, 255, 0.2); transform-origin: 0 50%; }
 .perf-bar-row.bip .perf-fill { background: linear-gradient(90deg, var(--iris-a), var(--iris-b) 55%, var(--iris-c)); box-shadow: 0 0 12px rgba(199, 166, 255, 0.45); }
 .perf-val { font-family: var(--f-mono); font-size: 11px; color: rgba(255, 255, 255, 0.6); text-align: right; white-space: nowrap; }
 .perf-bar-row.bip .perf-app, .perf-bar-row.bip .perf-val { color: #fff; font-weight: 500; }
@@ -434,10 +465,10 @@ main { overflow: clip; }
 .plan-features li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; align-items: start; }
 .feature-mark { width: 16px; height: 16px; margin-top: 2px; color: var(--tx-2); }
 .plan[data-plan="brain"] .feature-mark { color: var(--iris-b); }
-.feature-text { display: grid; gap: 2px; }
+.feature-text { display: grid; gap: 2px; text-wrap: pretty; }
 .feature-title { font-size: 13px; font-weight: 500; line-height: 20px; color: #fff; }
 .feature-detail { font-size: 12px; line-height: 1.45; color: var(--tx-3); }
-.pricing-fine { margin-top: 24px; font-size: 13px; color: rgba(255, 255, 255, 0.56); }
+.pricing-fine { margin-top: 24px; font-size: 13px; color: rgba(255, 255, 255, 0.56); text-wrap: pretty; }
 
 /* Hero: the two other systems, quiet under the buttons */
 .hero-alt { margin-top: 12px; padding-inline: 24px; font-size: 13px; color: var(--tx-3); }
@@ -562,14 +593,42 @@ main { overflow: clip; }
 }
 .foot-meta { display: flex; gap: 16px; }
 
-/* Entrances, only when JS marks a group as in view */
-@media (prefers-reduced-motion: no-preference) {
-  .js .stack .slab { opacity: 0; }
-  .js .stack[data-in] .slab { animation: slab-in 0.55s var(--ease) both; animation-delay: calc((4 - var(--i)) * 70ms); }
-  .js .plans:not([data-in]) .plan { opacity: 0; translate: 0 12px; }
-  .js .plan { transition: opacity 0.6s var(--ease), translate 0.6s var(--ease); transition-delay: calc(var(--i) * 70ms); }
+/* Entrances: the hero on first paint with CSS alone, the rest once main.js marks it [data-in]; screen only so print never hides a row */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hero-headline, .hero-description, .hero-cta, .hero-alt { --rise: 14px; animation: rise 0.5s var(--spring) backwards; }
+  .hero-description { animation-delay: 60ms; }
+  .hero-cta { animation-delay: 120ms; }
+  .hero-alt { animation-delay: 170ms; }
+  .eye { animation: eye-open var(--t-morph) var(--spring) 0.2s backwards; }
+  .js .glow-stage { animation: fade 0.9s ease-out backwards; }
+
+  .js :is(.row-copy, .row-media):not([data-in]),
+  .js .stack:not([data-in]) .slab,
+  .js .plans:not([data-in]) .plan { opacity: 0; }
+  .js :is(.row-copy, .row-media)[data-in] { --rise: 16px; animation: rise 0.6s var(--spring) backwards; }
+  .js .row-media[data-in] { animation-delay: 80ms; }
+  .js .row-media[data-in] .voice-log li { animation: bubble var(--t-morph) var(--spring) backwards; animation-delay: calc(220ms + var(--i) * 90ms); }
+  .perf-metric:nth-child(2) { --m: 1; }
+  .perf-metric:nth-child(3) { --m: 2; }
+  .perf-bar-row:nth-child(2) { --r: 1; }
+  .perf-bar-row:nth-child(3) { --r: 2; }
+  .js .row-media[data-in] .perf-fill { animation: grow 0.7s var(--spring) backwards; animation-delay: calc(240ms + var(--m, 0) * 110ms + var(--r, 0) * 50ms); }
+  .js .stack[data-in] .slab { --rise: 10px; animation: rise 0.5s var(--spring) backwards; animation-delay: calc((4 - var(--i)) * 70ms); }
+  .js .plans[data-in] .plan { --rise: 14px; animation: rise 0.6s var(--spring) backwards; animation-delay: calc(var(--i) * 80ms); }
+
+  /* Downloads, FAQ and footer: entrance only; their own rules stay untouched */
+  .js :is(.dl-row, .faq-item):not([data-in]),
+  .js .site-footer:not([data-in]) .foot-inner { opacity: 0; }
+  .js :is(.dl-row, .faq-item)[data-in] { --rise: 8px; animation: rise 0.5s var(--spring) backwards; }
+  .js .dl-row:nth-child(2)[data-in] { animation-delay: 60ms; }
+  .js .dl-row:nth-child(3)[data-in] { animation-delay: 120ms; }
+  .js .site-footer[data-in] .foot-inner { --rise: 12px; animation: rise 0.7s var(--spring) backwards; }
 }
-@keyframes slab-in { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+@keyframes rise { from { opacity: 0; translate: 0 var(--rise, 12px); } }
+@keyframes bubble { from { opacity: 0; transform: translateY(6px) scale(0.94); } }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes eye-open { from { transform: scaleY(0.1); } }
+@keyframes fade { from { opacity: 0; } }
 
 @media (max-width: 640px) {
   .bar, .rows, .pricing, .download, .faq, .foot-inner { padding-inline: 16px; }
