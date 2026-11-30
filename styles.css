@@ -352,7 +352,7 @@ main { overflow: clip; }
 }
 .voice-log .bip > span:first-child { transition: opacity var(--t-micro) var(--spring-micro); }
 .voice-card.swapping .bip > span:first-child { opacity: 0; transition: opacity var(--t-exit) ease-in; }
-.voice-log .meta { font-family: var(--f-mono); font-size: 10.5px; color: var(--tx-3); }
+.voice-log .meta { font-family: var(--f-mono); font-size: 11px; color: var(--tx-3); }
 
 /* Benchmark bars */
 .perf-card {
@@ -386,8 +386,8 @@ main { overflow: clip; }
 .perf-bar-row.bip .perf-app, .perf-bar-row.bip .perf-val { color: #fff; font-weight: 500; }
 @container (max-width: 440px) {
   .perf-card { padding: 16px; }
-  .perf-bar-row { grid-template-columns: 96px minmax(0, 1fr) 54px; gap: 8px; }
-  .perf-app, .perf-val { font-size: 10.5px; }
+  .perf-bar-row { grid-template-columns: 98px minmax(0, 1fr) 58px; gap: 8px; }
+  .perf-app, .perf-val { font-size: 11px; }
   .app-dot, .perf-app img { width: 14px; height: 14px; }
 }
 
