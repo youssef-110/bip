@@ -30,6 +30,8 @@ Bip runs on your Mac with Wi-Fi off and acts in 259 ms.</p>
   <a href="AGENTS.md"><b>Reviewer guide: every claim → its evidence</b></a>
 </p>
 
+<p align="center"><b><a href="https://youssef-110.github.io/bip/">Website, demo video and downloads for macOS, Windows and Linux</a></b></p>
+
 <p align="center">
   <img src="docs/assets/team/bip-demo.gif" width="760" alt="Bip demo: it listens in the notch, points at the right control, asks before acting and freezes on a risky action">
 </p>
@@ -131,7 +133,7 @@ before it counts ([`benchmarks/`](benchmarks/README.md)).
 - 27 training jobs and 10 student models on Distil Labs for **$7.10** ([spend](distil/provenance/distil_spend.md)).
 - Every dataset, config and job log: the [data card](distil/README.md) and [`distil/provenance/`](distil/provenance/).
 - Held-out tests never used in training, with the [overlap check](distil/README.md#leakage-and-overlap-check).
-- Weights: [models-iter5 release](https://github.com/B0yko/bip/releases/tag/models-iter5).
+- Weights: [models-iter5 release](https://github.com/youssef-110/bip/releases/tag/models-iter5).
 
 ## What Bip controls
 
@@ -289,7 +291,7 @@ make check                       # secret scan + Python tests
 ```
 
 Model weights are not in git. The distilled models are attached to the
-[models-iter5 release](https://github.com/B0yko/bip/releases/tag/models-iter5); put the Iter 5 2B Q8 model in
+[models-iter5 release](https://github.com/youssef-110/bip/releases/tag/models-iter5); put the Iter 5 2B Q8 model in
 `models/distil_iter5_qwen35_2b/mlx/q8-g64/`.
 
 The installer signs with a local code-signing identity named `BipDevSign`, so macOS permissions survive reinstalls.
@@ -320,11 +322,11 @@ Tests today: 1,952 Python tests (`make check`), 116 BipNative and 126 BipOverlay
 
 ## Team and licenses
 
-Built at **Big Berlin Hack 2026** by Alan Yuldashev, Andrii Boiko, Batu, and Youssef.
+Built as a hackathon project at **Big Berlin Hack 2026** (Distil Labs track "Going Offline").
 
 - Base models: Qwen3.5 and Qwen3 (Apache-2.0), fine-tuned with Distil Labs. The distilled weights carry the Distil
   Labs R&D license (non-commercial research and prototyping); see the
-  [models-iter5 release](https://github.com/B0yko/bip/releases/tag/models-iter5).
+  [models-iter5 release](https://github.com/youssef-110/bip/releases/tag/models-iter5).
 - Speech: Whisper large-v3-turbo (MIT), sherpa-onnx keyword spotting (Apache-2.0), Gradium Phonon (Apache-2.0).
 
 ## License
