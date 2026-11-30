@@ -247,7 +247,9 @@
   };
   const ua = navigator.userAgent;
   const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
-  const os = /Android|iPhone|iPad|iPod/i.test(ua) ? "mac"
+  // Phones get the Mac default for the buttons, but no row claims to be "Your system".
+  const phone = /Android|iPhone|iPad|iPod/i.test(ua);
+  const os = phone ? "mac"
     : /win/i.test(platform) || /Windows NT/.test(ua) ? "windows"
     : (/linux/i.test(platform) || /Linux|X11|CrOS/.test(ua)) && !/Android/i.test(ua) ? "linux"
     : "mac";
@@ -255,7 +257,7 @@
   if (fileFor(os)) {
     const { name, icon } = systems[os];
     document.querySelectorAll("[data-dl]").forEach((link) => {
-      link.href = fileFor(os).href;
+      link.setAttribute("href", fileFor(os).getAttribute("href"));
       link.querySelector("use").setAttribute("href", icon);
       link.querySelector(".pill-icon").classList.toggle("apple", os === "mac");
       link.querySelector("[data-dl-label]").textContent = `Download for ${name}`;
@@ -263,15 +265,15 @@
     document.querySelectorAll("[data-os-name]").forEach((el) => { el.textContent = name; });
     const others = Object.keys(systems).filter((key) => key !== os);
     document.querySelectorAll("[data-alt]").forEach((link, i) => {
-      link.href = fileFor(others[i]).href;
+      link.setAttribute("href", fileFor(others[i]).getAttribute("href"));
       link.textContent = systems[others[i]].name;
     });
     document.querySelectorAll(".dl-row").forEach((row) => {
       const current = row.dataset.os === os;
-      row.toggleAttribute("data-current", current);
+      row.toggleAttribute("data-current", current && !phone);
       row.querySelector(".pill").classList.toggle("light", current);
       row.querySelector(".pill").classList.toggle("dark", !current);
-      row.querySelector(".dl-setup").open = current;
+      row.querySelector(".dl-setup").open = current && !phone;
     });
   }
 
