@@ -269,6 +269,7 @@
       row.toggleAttribute("data-current", current);
       row.querySelector(".pill").classList.toggle("light", current);
       row.querySelector(".pill").classList.toggle("dark", !current);
+      row.querySelector(".dl-setup").open = current;
     });
   }
 
