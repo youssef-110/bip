@@ -55,10 +55,10 @@
       <h1 id="headline" class="hero-headline">The voice agent that lives in your <em>notch</em>.</h1>
       <p class="hero-description"><span class="strong">Acts in 259 ms with Wi-Fi off.</span> Say “Hey BIP” and it drives your apps through Accessibility. Your voice and your screen never leave the Mac.</p>
       <div class="hero-cta">
-        <a class="pill light" data-dl href="downloads/BIP-1.0.0-macOS.zip" download><svg class="pill-icon apple" aria-hidden="true"><use href="#i-apple"/></svg><span data-dl-label>Download for Mac</span></a>
+        <a class="pill light" data-dl href="downloads/BIP-1.0.1-macOS.zip" download><svg class="pill-icon apple" aria-hidden="true"><use href="#i-apple"/></svg><span data-dl-label>Download for Mac</span></a>
         <a class="pill glass" href="#demo" data-watch><svg class="pill-icon" aria-hidden="true"><use href="#i-play"/></svg>Watch the demo</a>
       </div>
-      <p class="hero-alt">Also on <a data-alt href="downloads/BIP-1.0.0-Windows.zip" download>Windows</a> and <a data-alt href="downloads/BIP-1.0.0-Linux.tar.gz" download>Linux</a> · <a href="#download">All downloads</a></p>
+      <p class="hero-alt">Also on <a data-alt href="downloads/BIP-1.0.1-Windows.zip" download>Windows</a> and <a data-alt href="downloads/BIP-1.0.1-Linux.tar.gz" download>Linux</a> · <a href="#download">All downloads</a></p>
     </section>
 
     <figure class="stage-window" id="demo">
@@ -193,7 +193,7 @@
         <div class="plan-head"><h3 class="plan-name" id="plan-free">BIP for <span data-os-name>Mac</span></h3></div>
         <p class="plan-price"><span class="amount">$0</span></p>
         <p class="plan-note">Everything runs on your computer. No account, no subscription, no <span class="nowrap">per-command</span> meter.</p>
-        <div class="plan-cta"><a class="pill light" data-dl href="downloads/BIP-1.0.0-macOS.zip" download><svg class="pill-icon apple" aria-hidden="true"><use href="#i-apple"/></svg><span data-dl-label>Download for Mac</span></a></div>
+        <div class="plan-cta"><a class="pill light" data-dl href="downloads/BIP-1.0.1-macOS.zip" download><svg class="pill-icon apple" aria-hidden="true"><use href="#i-apple"/></svg><span data-dl-label>Download for Mac</span></a></div>
         <div class="plan-features">
           <p class="features-lead">Includes</p>
           <ul>
@@ -231,15 +231,15 @@
         <div class="dl-os"><svg class="dl-icon apple" aria-hidden="true"><use href="#i-apple"/></svg><h3 class="dl-name">macOS</h3><span class="dl-you">Your system</span></div>
         <p class="dl-req">Apple silicon, macOS 26. The installer builds and signs Bip.app with the Xcode command line tools.</p>
         <div class="dl-actions">
-          <a class="pill light" href="downloads/BIP-1.0.0-macOS.zip" download aria-label="Download BIP for macOS, .zip, 14.9 MB">Download .zip, 14.9 MB</a>
+          <a class="pill light" href="downloads/BIP-1.0.1-macOS.zip" download aria-label="Download BIP for macOS, .zip, 14.8 MB">Download .zip, 14.8 MB</a>
         </div>
         <details class="dl-setup">
           <summary>Setup steps</summary>
           <ol class="dl-steps">
-            <li>Install the Xcode command line tools and <code>uv</code>, unzip, and open Terminal in the <code>BIP-1.0.0-macOS</code> folder.</li>
+            <li>Install the Xcode command line tools and <code>uv</code>, unzip, and open Terminal in the <code>BIP-1.0.1-macOS</code> folder.</li>
             <li>Run <code>make setup</code> for a Python 3.12 environment with pinned dependencies.</li>
-            <li>Put the Iter 5 2B Q8 model in <code>models/distil_iter5_qwen35_2b/mlx/q8-g64/</code>, as the Quickstart in README.md describes.</li>
-            <li>Run <code>./scripts/install_bip_app.sh</code> to build, sign and install Bip.app, or <code>./scripts/run_bip_stage.sh --offline</code> to run it in strict offline mode.</li>
+            <li>Run <code>./scripts/get_bip_models.sh</code>: it downloads BIP's Distil-trained model, the wake word and Whisper (about 3.6 GB) and checks every file.</li>
+            <li>Run <code>./scripts/install_bip_app.sh --allow-adhoc</code> to build, sign and install Bip.app, or <code>./scripts/run_bip_stage.sh --offline</code> to run it in strict offline mode.</li>
             <li>Allow Accessibility, Screen Recording, Microphone and Automation when macOS asks the first time.</li>
           </ol>
         </details>
@@ -248,14 +248,14 @@
         <div class="dl-os"><svg class="dl-icon" aria-hidden="true"><use href="#i-windows"/></svg><h3 class="dl-name">Windows</h3><span class="dl-you">Your system</span></div>
         <p class="dl-req">Windows 11 x64 with an NVIDIA GPU. One setup command, then one command to start.</p>
         <div class="dl-actions">
-          <a class="pill dark" href="downloads/BIP-1.0.0-Windows.zip" download aria-label="Download BIP for Windows, .zip, 19.4 MB">Download .zip, 19.4 MB</a>
+          <a class="pill dark" href="downloads/BIP-1.0.1-Windows.zip" download aria-label="Download BIP for Windows, .zip, 19.4 MB">Download .zip, 19.4 MB</a>
         </div>
         <details class="dl-setup">
           <summary>Setup steps</summary>
           <ol class="dl-steps">
             <li>Install <code>uv</code> and a current NVIDIA driver (CUDA 13 runtime). WebView2 already ships with Windows 11.</li>
-            <li>Unzip, and open PowerShell in the <code>BIP-1.0.0-Windows</code> folder.</li>
-            <li>Once: <code>powershell -ExecutionPolicy Bypass -File windows\start-windows.ps1 -Setup</code> downloads llama.cpp (CUDA) and the Qwen3.5-2B base model.</li>
+            <li>Unzip, and open PowerShell in the <code>BIP-1.0.1-Windows</code> folder.</li>
+            <li>Once: <code>powershell -ExecutionPolicy Bypass -File windows\start-windows.ps1 -Setup</code> downloads llama.cpp (CUDA), the Qwen3.5-2B base model and BIP's two Distil-trained adapters.</li>
             <li>Every time: <code>powershell -ExecutionPolicy Bypass -File windows\start-windows.ps1</code></li>
             <li>Optional voice: put <code>GRADIUM_API_KEY</code> in a local <code>.env</code> file.</li>
           </ol>
@@ -265,25 +265,25 @@
         <div class="dl-os"><svg class="dl-icon" aria-hidden="true"><use href="#i-linux"/></svg><h3 class="dl-name">Linux</h3><span class="dl-you">Your system</span></div>
         <p class="dl-req">First-class on Ubuntu 24.04, X11 or Wayland. Uses an NVIDIA GPU when there is one, the CPU otherwise.</p>
         <div class="dl-actions">
-          <a class="pill dark" href="downloads/BIP-1.0.0-Linux.tar.gz" download aria-label="Download BIP for Linux, .tar.gz, 18.8 MB">Download .tar.gz, 18.8 MB</a>
+          <a class="pill dark" href="downloads/BIP-1.0.1-Linux.tar.gz" download aria-label="Download BIP for Linux, .tar.gz, 18.6 MB">Download .tar.gz, 18.6 MB</a>
         </div>
         <details class="dl-setup">
           <summary>Setup steps</summary>
           <ol class="dl-steps">
-            <li>Have Python 3.10 or newer (3.12 recommended), then unpack: <code>tar -xzf BIP-1.0.0-Linux.tar.gz &amp;&amp; cd BIP-1.0.0-Linux</code></li>
-            <li>Once: <code>bash linux/start-linux.sh --setup</code> installs the apt packages and a venv, and downloads the Qwen3.5-2B base model (about 1.3 GB).</li>
-            <li>Every time: <code>bash linux/start-linux.sh</code></li>
+            <li>Have Python 3.10 or newer (3.12 recommended), then unpack: <code>tar -xzf BIP-1.0.1-Linux.tar.gz &amp;&amp; cd BIP-1.0.1-Linux</code></li>
+            <li>Once: <code>./linux/start-linux.sh --setup</code> installs the apt packages, a venv and llama.cpp, and downloads the Qwen3.5-2B base model (about 1.3 GB) and BIP's Distil-trained adapter.</li>
+            <li>Every time: <code>./linux/start-linux.sh</code></li>
           </ol>
         </details>
       </li>
     </ul>
-    <p class="pricing-fine">Every download is the full source at release 1.0.0, with an INSTALL.txt inside.</p>
+    <p class="pricing-fine">Every download is the full source of version 1.0.1 with an INSTALL.txt inside. Setup fetches the models and checks each one by SHA-256.</p>
     <details class="dl-sums">
       <summary>Checksums, SHA-256</summary>
       <dl class="dl-sum-list">
-        <div><dt>BIP-1.0.0-macOS.zip</dt><dd><code>8a38838167de9d79616f1f26760077084cff4eb69c1a7bf378a62327587e1c04</code></dd></div>
-        <div><dt>BIP-1.0.0-Windows.zip</dt><dd><code>f3ec2be78e39a8ca53174ad9b1105046389e731c330e410093bfb34a89dacfb2</code></dd></div>
-        <div><dt>BIP-1.0.0-Linux.tar.gz</dt><dd><code>9beb447b340c2271f8664e762c04b0ca85c7452b928c9606b85e1bef8a9f2881</code></dd></div>
+        <div><dt>BIP-1.0.1-macOS.zip</dt><dd><code>033f09bd4c02cbc572010a08d23526d56f1edbb629dc64e2a22b8de8ba10c21c</code></dd></div>
+        <div><dt>BIP-1.0.1-Windows.zip</dt><dd><code>0a43b007fbedacde7be8b9ca915fe190ee2effb3b466f4919a77d804883f0647</code></dd></div>
+        <div><dt>BIP-1.0.1-Linux.tar.gz</dt><dd><code>46efb7af30664105ef0dfa9791a6b6d0c9335d836e316dc85ae2681b86d8e0d7</code></dd></div>
       </dl>
     </details>
   </section>
@@ -294,7 +294,7 @@
       <div class="faq-item"><dt>What is BIP?</dt><dd>BIP is a voice agent for the Mac. Say “Hey BIP” or hold a key, speak, and it acts on your apps through macOS Accessibility. It lives in the notch and runs a small model distilled on Distil Labs, locally on Apple silicon.</dd></div>
       <div class="faq-item"><dt>Does anything leave my Mac?</dt><dd>Not in the core loop. Speech to text, the action model and the firewall all run on the Mac, and BIP keeps working with Wi-Fi off. Online research is optional and off by default; when it is on, outbound queries pass a PII scrubber first.</dd></div>
       <div class="faq-item"><dt>Which Macs does it run on?</dt><dd>Apple silicon Macs, M1 and newer. 16 GB of RAM is recommended: everything loaded at once takes about 7 GB.</dd></div>
-      <div class="faq-item"><dt>Does it run on Windows or Linux?</dt><dd>Yes. The Windows 11 and Linux builds run the same engine, the same Distil-trained 2B model and the same firewall; only the platform layer changes. Windows reads the screen through UI Automation and needs an NVIDIA GPU. Linux uses AT-SPI, is first-class on Ubuntu 24.04 and falls back to the CPU without an NVIDIA GPU. The notch is Mac only; elsewhere BIP lives in a small panel.</dd></div>
+      <div class="faq-item"><dt>Does it run on Windows or Linux?</dt><dd>Yes. The Windows 11 and Linux builds run the same engine and the same firewall with a Distil-trained Qwen3.5-2B model, which setup downloads; only the platform layer changes. Windows reads the screen through UI Automation and needs an NVIDIA GPU. Linux uses AT-SPI, is first-class on Ubuntu 24.04 and falls back to the CPU without an NVIDIA GPU. The notch is Mac only; elsewhere BIP lives in a small panel.</dd></div>
       <div class="faq-item"><dt>What can BIP control?</dt><dd>35 apps by name plus any installed app, 30 web services in your own browser profile and 28 System Settings panes. Dark mode, Wi-Fi, Bluetooth, volume and timers fit in one sentence: “dark mode, volume twenty-five, five minute timer”.</dd></div>
       <div class="faq-item"><dt>How was the model trained?</dt><dd>On Distil Labs: 27 jobs and 10 student models over five iterations, $7.10 in total. Gemini 4 Neon wrote the training set as the teacher. The shipped Qwen3.5-2B student scores 85.9% against the teacher's 83.9% on 192 held-out rows, and answers 23x faster.</dd></div>
       <div class="faq-item"><dt>Can it do something I didn't ask for?</dt><dd>Normal actions show what BIP is about to press and wait for you. Payments, deletes, sends and anything that looks like a prompt injection freeze red behind a confirmation, and a spoken “yes” can't skip it. The model can only emit calls from 21 typed tools; there is no shell.</dd></div>
@@ -311,7 +311,7 @@
       <a class="brand" href="#top" aria-label="BIP home"><img src="assets/bip-mark.svg" alt="" width="28" height="28"><span class="wordmark">BIP</span></a>
       <p class="foot-line">A voice agent for Apple silicon Macs, Windows and Linux that never sends your screen anywhere.</p>
       <div class="foot-cta">
-        <a class="pill light" data-dl href="downloads/BIP-1.0.0-macOS.zip" download><svg class="pill-icon apple" aria-hidden="true"><use href="#i-apple"/></svg><span data-dl-label>Download for Mac</span></a>
+        <a class="pill light" data-dl href="downloads/BIP-1.0.1-macOS.zip" download><svg class="pill-icon apple" aria-hidden="true"><use href="#i-apple"/></svg><span data-dl-label>Download for Mac</span></a>
         <a class="pill dark" href="#download">All downloads</a>
       </div>
     </div>
@@ -331,9 +331,9 @@
       <div>
         <h2>Download</h2>
         <ul>
-          <li><a href="downloads/BIP-1.0.0-macOS.zip" download>macOS .zip</a></li>
-          <li><a href="downloads/BIP-1.0.0-Windows.zip" download>Windows .zip</a></li>
-          <li><a href="downloads/BIP-1.0.0-Linux.tar.gz" download>Linux .tar.gz</a></li>
+          <li><a href="downloads/BIP-1.0.1-macOS.zip" download>macOS .zip</a></li>
+          <li><a href="downloads/BIP-1.0.1-Windows.zip" download>Windows .zip</a></li>
+          <li><a href="downloads/BIP-1.0.1-Linux.tar.gz" download>Linux .tar.gz</a></li>
           <li><a href="#download">Setup steps</a></li>
         </ul>
       </div>
@@ -350,7 +350,7 @@
     </nav>
     <div class="foot-base">
       <span>© 2026 BIP · Built at Big Berlin Hack</span>
-      <span class="foot-meta"><span>Version 1.0.0</span><span>Distil Labs · Going Offline</span></span>
+      <span class="foot-meta"><span>Version 1.0.1</span><span>Distil Labs · Going Offline</span></span>
     </div>
   </div>
 </footer>
